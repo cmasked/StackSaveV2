@@ -1,0 +1,408 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>StackSave Demo</title>
+    <style>
+      :root {
+        --bg: #f4f1ea;
+        --panel: #fffaf2;
+        --ink: #1f2937;
+        --muted: #6b7280;
+        --brand: #0b6e4f;
+        --brand-2: #f59e0b;
+        --border: #e6dfd1;
+        --ok: #0f766e;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        color: var(--ink);
+        background:
+          radial-gradient(circle at 10% 10%, #fff 0%, transparent 35%),
+          radial-gradient(circle at 80% 20%, #fff3d1 0%, transparent 30%),
+          linear-gradient(135deg, #f1efe8 0%, #f6efe3 100%);
+        display: grid;
+        place-items: center;
+        padding: 20px;
+      }
+
+      .card {
+        width: min(900px, 100%);
+        background: var(--panel);
+        border: 1px solid var(--border);
+        border-radius: 18px;
+        box-shadow: 0 10px 30px rgba(31, 41, 55, 0.08);
+        overflow: hidden;
+      }
+
+      .hero {
+        padding: 24px;
+        background: linear-gradient(130deg, #0b6e4f, #0c8d66 60%, #f59e0b 140%);
+        color: #fff;
+      }
+
+      .hero h1 {
+        margin: 0 0 8px;
+        font-size: 1.7rem;
+      }
+
+      .hero p {
+        margin: 0;
+        opacity: 0.9;
+      }
+
+      .body {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+        padding: 20px;
+      }
+
+      .panel {
+        background: #fff;
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 16px;
+      }
+
+      label {
+        display: block;
+        margin-bottom: 6px;
+        font-size: 0.9rem;
+        color: var(--muted);
+      }
+
+      input,
+      textarea,
+      select,
+      button {
+        width: 100%;
+        border-radius: 10px;
+        border: 1px solid #d9d9d9;
+        padding: 10px 12px;
+        font-size: 0.96rem;
+      }
+
+      textarea {
+        min-height: 78px;
+        resize: vertical;
+      }
+
+      .field {
+        margin-bottom: 12px;
+      }
+
+      button {
+        border: none;
+        cursor: pointer;
+        color: #fff;
+        font-weight: 600;
+        background: linear-gradient(135deg, var(--brand), #0d8a64);
+        transition: transform 120ms ease, box-shadow 120ms ease;
+      }
+
+      button:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 8px 20px rgba(11, 110, 79, 0.25);
+      }
+
+      .kpi {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+        margin-top: 12px;
+      }
+
+      .kpi div {
+        padding: 12px;
+        border-radius: 10px;
+        background: #f8fafc;
+        border: 1px dashed #d1d5db;
+      }
+
+      .kpi strong {
+        display: block;
+        font-size: 1.1rem;
+        margin-top: 3px;
+      }
+
+      .meta {
+        margin-top: 10px;
+        font-size: 0.92rem;
+      }
+
+      .meta p {
+        margin: 6px 0;
+      }
+
+      ul {
+        margin: 8px 0 0;
+        padding-left: 18px;
+      }
+
+      li {
+        margin-bottom: 6px;
+      }
+
+      .ok {
+        color: var(--ok);
+      }
+
+      .muted {
+        color: var(--muted);
+      }
+
+      @media (max-width: 860px) {
+        .body {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="card">
+      <section class="hero">
+        <h1>StackSave Checkout Analyzer</h1>
+        <p>Find the best coupon + card savings for a checkout in one click.</p>
+      </section>
+
+      <section class="body">
+        <section class="panel">
+          <div class="field">
+            <label for="url">Product URL</label>
+            <input id="url" type="url" value="https://www.flipkart.com/item" placeholder="https://www.amazon.in/..." />
+          </div>
+
+          <div class="field">
+            <label for="amount">Amount (Optional fallback INR)</label>
+            <input id="amount" type="number" min="0" placeholder="Auto-scraped from product page" />
+          </div>
+
+          <div class="field">
+            <label for="user_cards">Your Credit Cards (comma-separated full names)</label>
+            <textarea
+              id="user_cards"
+              placeholder="Flipkart Axis Bank Credit Card, SBI Prime"
+            >Flipkart Axis Bank Credit Card, SBI Prime</textarea>
+          </div>
+
+          <div class="field">
+            <label for="category">Category</label>
+            <select id="category">
+              <option value="shopping">shopping</option>
+              <option value="food">food</option>
+              <option value="travel">travel</option>
+              <option value="generic">generic</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="user_id">User ID</label>
+            <input id="user_id" type="number" min="1" value="1" />
+          </div>
+
+          <button id="runBtn">Find Best Savings</button>
+          <p id="status" class="muted"></p>
+        </section>
+
+        <section class="panel">
+          <h3 style="margin-top: 0">Result</h3>
+
+          <div class="kpi">
+            <div>
+              Final Price
+              <strong id="finalPrice">-</strong>
+            </div>
+            <div>
+              Total Savings
+              <strong id="totalSavings" class="ok">-</strong>
+            </div>
+          </div>
+
+          <div class="meta">
+            <p><strong>Best Coupon:</strong> <span id="bestCoupon">-</span></p>
+            <p><strong>Best Card:</strong> <span id="bestCard">-</span></p>
+            <p><strong>Breakdown:</strong></p>
+            <ul id="breakdown"></ul>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <script>
+      const statusEl = document.getElementById("status");
+      const finalPriceEl = document.getElementById("finalPrice");
+      const totalSavingsEl = document.getElementById("totalSavings");
+      const bestCouponEl = document.getElementById("bestCoupon");
+      const bestCardEl = document.getElementById("bestCard");
+      const breakdownEl = document.getElementById("breakdown");
+
+      function parseCardNames(raw) {
+        return String(raw || "")
+          .split(",")
+          .map((v) => v.trim())
+          .filter(Boolean);
+      }
+
+      function inr(value) {
+        return `₹${Number(value || 0).toLocaleString("en-IN")}`;
+      }
+
+      function setBreakdown(lines) {
+        breakdownEl.innerHTML = "";
+        const list = Array.isArray(lines) ? lines : [];
+        if (!list.length) {
+          const li = document.createElement("li");
+          li.textContent = "No breakdown available.";
+          breakdownEl.appendChild(li);
+          return;
+        }
+        for (const line of list) {
+          const li = document.createElement("li");
+          li.textContent = String(line);
+          breakdownEl.appendChild(li);
+        }
+      }
+
+      async function runAnalysis() {
+        statusEl.textContent = "Analyzing offers...";
+
+        const url = document.getElementById("url").value;
+        const amountValue = document.getElementById("amount").value
+          ? Number(document.getElementById("amount").value)
+          : null;
+        const isFlipkart = String(url || "").toLowerCase().includes("flipkart");
+
+        if (isFlipkart) {
+          const cards = parseCardNames(document.getElementById("user_cards").value);
+          if (!cards.length) {
+            statusEl.textContent = "Add at least one credit card name for Flipkart decision mode.";
+            return;
+          }
+
+          const payload = {
+            product_url: url,
+            user_cards: cards,
+            product_price: amountValue,
+          };
+
+          try {
+            const res = await fetch("/evaluate-card-value", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify(payload),
+            });
+
+            if (!res.ok) {
+              const txt = await res.text();
+              throw new Error(`Request failed (${res.status}): ${txt}`);
+            }
+
+            const data = await res.json();
+
+            totalSavingsEl.textContent = inr(data.total_value || 0);
+            if (amountValue && Number(data.total_value || 0) > 0) {
+              finalPriceEl.textContent = inr(Math.max(Number(amountValue) - Number(data.total_value), 0));
+            } else {
+              finalPriceEl.textContent = "-";
+            }
+
+            bestCouponEl.textContent = "Not used in card decision mode";
+
+            if (data.recommended_card) {
+              bestCardEl.textContent = `${data.recommended_card} (${inr(data.total_value || 0)} value)`;
+            } else {
+              bestCardEl.textContent = "No recommended card";
+            }
+
+            const lines = [];
+            if (data.breakdown) {
+              lines.push(`Instant discount: ${inr(data.breakdown.instant_discount)}`);
+              lines.push(`Offer cashback: ${inr(data.breakdown.offer_cashback)}`);
+              lines.push(`Card cashback: ${inr(data.breakdown.card_cashback)}`);
+              lines.push(`Reward value: ${inr(data.breakdown.reward_value)}`);
+              lines.push(`Perk value: ${inr(data.breakdown.perk_value)}`);
+            }
+            if (Array.isArray(data.all_cards) && data.all_cards.length) {
+              lines.push("All cards comparison:");
+              for (const item of data.all_cards) {
+                lines.push(`- ${item.card}: ${inr(item.total_value)}`);
+              }
+            }
+            if (data.reason) {
+              lines.push(`Reason: ${data.reason}`);
+            }
+            setBreakdown(lines);
+            statusEl.textContent = "Done (Flipkart card decision mode).";
+          } catch (err) {
+            statusEl.textContent = `Could not fetch result: ${err.message}`;
+            finalPriceEl.textContent = "-";
+            totalSavingsEl.textContent = "-";
+            bestCouponEl.textContent = "-";
+            bestCardEl.textContent = "-";
+            setBreakdown(["No result available."]);
+          }
+          return;
+        }
+
+        const payload = {
+          url,
+          amount: amountValue,
+          category: document.getElementById("category").value,
+          user_id: Number(document.getElementById("user_id").value),
+        };
+
+        try {
+          const res = await fetch("/analyze-checkout", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload),
+          });
+
+          if (!res.ok) {
+            const txt = await res.text();
+            throw new Error(`Request failed (${res.status}): ${txt}`);
+          }
+
+          const data = await res.json();
+
+          finalPriceEl.textContent = inr(data.final_price);
+          totalSavingsEl.textContent = inr(data.total_savings);
+
+          if (data.best_coupon) {
+            bestCouponEl.textContent = `${data.best_coupon.title} (${inr(data.best_coupon.savings)})`;
+          } else {
+            bestCouponEl.textContent = "No coupon applied";
+          }
+
+          if (data.best_card) {
+            const c = data.best_card;
+            bestCardEl.textContent = `${c.card_name} (${c.issuer}/${c.network}) - ${inr(c.savings)}`;
+          } else {
+            bestCardEl.textContent = "No card optimization";
+          }
+
+          setBreakdown(data.breakdown);
+          statusEl.textContent = "Done.";
+        } catch (err) {
+          statusEl.textContent = `Could not fetch result: ${err.message}`;
+          finalPriceEl.textContent = "-";
+          totalSavingsEl.textContent = "-";
+          bestCouponEl.textContent = "-";
+          bestCardEl.textContent = "-";
+          setBreakdown(["No result available."]);
+        }
+      }
+
+      document.getElementById("runBtn").addEventListener("click", runAnalysis);
+    </script>
+  </body>
+</html>

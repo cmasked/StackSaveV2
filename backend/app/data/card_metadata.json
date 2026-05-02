@@ -1,0 +1,78 @@
+[
+  {
+    "card_name": "Flipkart Axis Bank Credit Card",
+    "issuer": "AXIS",
+    "network": "VISA",
+    "reward_type": "cashback",
+    "base_cashback": 1.5,
+    "category_cashback": {
+      "online": 1.5,
+      "amazon": 1.5,
+      "flipkart": 5.0,
+      "travel": 1.5
+    },
+    "reward_rate": 0.0,
+    "point_value": 0.0,
+    "perk_type": null,
+    "perk_value_estimate": 0.0,
+    "exclusions": [],
+    "stackable_rules": {}
+  },
+  {
+    "card_name": "SBI Prime",
+    "issuer": "SBI",
+    "network": "MasterCard",
+    "reward_type": "points",
+    "base_cashback": 0.0,
+    "category_cashback": {
+      "online": 0.0,
+      "amazon": 0.0,
+      "flipkart": 0.0,
+      "travel": 0.0
+    },
+    "reward_rate": 2.0,
+    "point_value": 0.25,
+    "perk_type": "travel",
+    "perk_value_estimate": 150.0,
+    "exclusions": [],
+    "stackable_rules": {}
+  },
+  {
+    "card_name": "HDFC Millennia",
+    "issuer": "HDFC",
+    "network": "VISA",
+    "reward_type": "cashback",
+    "base_cashback": 1.0,
+    "category_cashback": {
+      "online": 2.5,
+      "amazon": 5.0,
+      "flipkart": 5.0,
+      "travel": 1.0
+    },
+    "reward_rate": 0.0,
+    "point_value": 0.0,
+    "perk_type": null,
+    "perk_value_estimate": 0.0,
+    "exclusions": [],
+    "stackable_rules": {}
+  },
+  {
+    "card_name": "ICICI Amazon Pay Credit Card",
+    "issuer": "ICICI",
+    "network": "VISA",
+    "reward_type": "cashback",
+    "base_cashback": 1.0,
+    "category_cashback": {
+      "online": 1.0,
+      "amazon": 5.0,
+      "flipkart": 1.0,
+      "travel": 1.0
+    },
+    "reward_rate": 0.0,
+    "point_value": 0.0,
+    "perk_type": null,
+    "perk_value_estimate": 0.0,
+    "exclusions": [],
+    "stackable_rules": {}
+  }
+]
